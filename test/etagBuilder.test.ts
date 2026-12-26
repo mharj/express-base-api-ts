@@ -1,6 +1,6 @@
 import etag from 'etag';
 import {describe, expect, it} from 'vitest';
-import {etagBuilder} from '../src/lib/HttpUtils.js';
+import {etagBuilder} from '../src/lib/HttpUtils.ts';
 
 describe('etagBuilder', () => {
 	it('should test etagBuilder', () => {

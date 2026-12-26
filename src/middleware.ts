@@ -1,9 +1,9 @@
 import {type Express, json, urlencoded} from 'express';
-import {HttpError} from './lib/HttpError.js';
-import {errorMiddleWare} from './middlewares/errorMiddleware.js';
-import {getRouter} from './routes/index.js';
+import {HttpError} from './lib/HttpError.ts';
+import {errorMiddleWare} from './middlewares/errorMiddleware.ts';
+import {getRouter} from './routes/index.ts';
 
-export const setupExpress = (app: Express): void => {
+export function setupExpress(app: Express): void {
 	// express settings
 	app.set('etag', false);
 	app.disable('x-powered-by');
@@ -20,4 +20,4 @@ export const setupExpress = (app: Express): void => {
 		next(new HttpError(404, 'route_not_found', req.url, false));
 	});
 	app.use(errorMiddleWare);
-};
+}

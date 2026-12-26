@@ -32,15 +32,15 @@ export function etagBuilder(data: unknown, options?: etag.Options): string | und
 	return undefined;
 }
 
-export const ifNoneMatch = (req: Request, etagHash: string, isNotSet = false): boolean => {
+export function ifNoneMatch(req: Request, etagHash: string, isNotSet = false): boolean {
 	if ('if-none-match' in req.headers) {
 		return isValueMatch(req.headers['if-none-match'], etagHash);
 	} else {
 		return isNotSet;
 	}
-};
+}
 
-export const isValueMatch = (input: string[] | string | undefined, value: string | undefined): boolean => {
+export function isValueMatch(input: string[] | string | undefined, value: string | undefined): boolean {
 	if (input === undefined || value === undefined) {
 		return false;
 	}
@@ -55,14 +55,14 @@ export const isValueMatch = (input: string[] | string | undefined, value: string
 	} else {
 		return value === input;
 	}
-};
-export const ifMatch = (req: Request, etagHash: string | undefined, isNotSet = true): boolean => {
+}
+export function ifMatch(req: Request, etagHash: string | undefined, isNotSet = true): boolean {
 	if ('if-match' in req.headers) {
 		return isValueMatch(req.headers['if-match'], etagHash);
 	} else {
 		return isNotSet;
 	}
-};
+}
 
 /**
  * Compares current body object etag and check against if-match header
@@ -71,20 +71,20 @@ export const ifMatch = (req: Request, etagHash: string | undefined, isNotSet = t
  * @param isNotSet return value if header is not set (default: true)
  * @return {boolean}
  */
-export const ifMatchCheck = (body: unknown, req: Request, isNotSet = true): boolean => {
+export function ifMatchCheck(body: unknown, req: Request, isNotSet = true): boolean {
 	return ifMatch(req, etagBuilder(body), isNotSet);
-};
+}
 
-export const handleEtagResponse = (data: unknown, res: Response): void => {
+export function handleEtagResponse(data: unknown, res: Response): void {
 	const etagHash = etagBuilder(data);
 	if (etagHash) {
 		res.setHeader('ETag', etagHash);
 	}
 	res.json(data);
 	res.end();
-};
+}
 
-export const handleIfNoneMatch = (data: unknown, req: Request, res: Response): void => {
+export function handleIfNoneMatch(data: unknown, req: Request, res: Response): void {
 	const etagHash = etagBuilder(data);
 	if (etagHash && ifNoneMatch(req, etagHash) === true) {
 		res.status(304).send('Not Modified');
@@ -94,7 +94,7 @@ export const handleIfNoneMatch = (data: unknown, req: Request, res: Response): v
 		res.setHeader('ETag', etagHash);
 	}
 	res.json(data);
-};
+}
 
 export type IfNoneMatchHandlerPromise<Out = unknown, Req extends Request = Request, Res extends Response = Response> = (req: Req, res: Res) => Promise<Out>;
 

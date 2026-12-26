@@ -1,5 +1,5 @@
 **
-!dist
+!src
 !settings.json
 !package.json
 !package-lock.json

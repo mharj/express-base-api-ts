@@ -1,6 +1,6 @@
 import {Router} from 'express';
-import {getRouter as getHelloWorldRouter} from './helloWorld.js';
-import {getRouter as getStatusRouter} from './status.js';
+import {getRouter as getHelloWorldRouter} from './helloWorld.ts';
+import {getRouter as getStatusRouter} from './status.ts';
 
 let router: Router | undefined;
 export function getRouter() {

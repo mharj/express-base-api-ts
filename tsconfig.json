@@ -1,7 +1,26 @@
 {
-  "extends": "./tsconfig.build.json",
+  "extends": "@tsconfig/node24/tsconfig.json",
   "compilerOptions": {
-    "rootDir": "."
+    "rootDir": ".",
+    "outDir": "./dist",
+    "sourceRoot": "./src",
+    "noEmit": true,
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "declaration": true,
+    "removeComments": false,
+    "inlineSources": true,
+    "inlineSourceMap": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noImplicitAny": true,
+    "importHelpers": true,
+    "strictNullChecks": true,
+    "noUnusedLocals": true,
+    "strict": true,
+    "allowImportingTsExtensions": true
   },
   "include": ["src", "test"],
   "exclude": ["dist", "node_modules"]

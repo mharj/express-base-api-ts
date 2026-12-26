@@ -3,7 +3,7 @@ import log4js from 'log4js';
 export const logger = log4js.getLogger('console');
 
 /* istanbul ignore next */
-const getLoggerLevel = (): string => {
+function getLoggerLevel(): string {
 	switch (process.env.NODE_ENV) {
 		case 'test':
 			return 'fatal';
@@ -12,7 +12,7 @@ const getLoggerLevel = (): string => {
 		default:
 			return 'info';
 	}
-};
+}
 
 logger.level = getLoggerLevel();
 logger.debug('logger loaded');

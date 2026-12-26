@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import {type IfNoneMatchHandlerPromise, ifNoneMatchHandler} from '../lib/HttpUtils.js';
+import {type IfNoneMatchHandlerPromise, ifNoneMatchHandler} from '../lib/HttpUtils.ts';
 
 /**
  * GET /api/status (public)

@@ -1,7 +1,7 @@
 import type {ErrorRequestHandler, NextFunction} from 'express';
 import {z} from 'zod';
-import {HttpError, type IApiError} from '../lib/HttpError.js';
-import {logger} from '../logger.js';
+import {HttpError, type IApiError} from '../lib/HttpError.ts';
+import {logger} from '../logger.ts';
 
 function buildZodTrace(err: z.ZodError): string[] {
 	const trace: string[] = [];

@@ -13,20 +13,20 @@ spec:
         app: express-base-api
     spec:
       nodeSelector:
-        "kubernetes.io/os": linux
+        'kubernetes.io/os': linux
       containers:
-      - name: express-base-api
-        image: mharjaksregistry.azurecr.io/express-base-api:0.0.1
-        resources:
-          requests:
-            cpu: 100m
-            memory: 128Mi
-          limits:
-            cpu: 250m
-            memory: 256Mi
-        ports:
-        - containerPort: 3001
-          name: api
+        - name: express-base-api
+          image: mharjaksregistry.azurecr.io/express-base-api:0.0.1
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 3001
+              name: api
 ---
 apiVersion: v1
 kind: Service
@@ -34,8 +34,8 @@ metadata:
   name: express-base-api
 spec:
   ports:
-  - port: 80
-    targetPort: 3001
+    - port: 80
+      targetPort: 3001
   selector:
     app: express-base-api
 ---
@@ -54,20 +54,20 @@ spec:
         app: react-typescript-base
     spec:
       nodeSelector:
-        "kubernetes.io/os": linux
+        'kubernetes.io/os': linux
       containers:
-      - name: react-typescript-base
-        image: mharjaksregistry.azurecr.io/react-typescript-base:0.0.1
-        resources:
-          requests:
-            cpu: 100m
-            memory: 128Mi
-          limits:
-            cpu: 250m
-            memory: 256Mi
-        ports:
-        - containerPort: 80
-          name: api
+        - name: react-typescript-base
+          image: mharjaksregistry.azurecr.io/react-typescript-base:0.0.1
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 80
+              name: api
 ---
 apiVersion: v1
 kind: Service
@@ -75,7 +75,7 @@ metadata:
   name: react-typescript-base
 spec:
   ports:
-  - port: 80
+    - port: 80
   selector:
     app: react-typescript-base
 ---
@@ -94,16 +94,16 @@ spec:
       port:
         number: 80
   rules:
-  - host: express-demo-api.northeurope.cloudapp.azure.com
-    http:
-      paths:
-        - path: /api
-          pathType: Prefix
-          backend:
-            service:
-              name: express-base-api
-              port:
-                number: 80
+    - host: express-demo-api.northeurope.cloudapp.azure.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: express-base-api
+                port:
+                  number: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -113,13 +113,13 @@ metadata:
     kubernetes.io/ingress.class: addon-http-application-routing
 spec:
   rules:
-  - host: express-demo-api.8f7a378b813b43328bc1.northeurope.aksapp.io
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service: 
-            name: react-typescript-base
-            port: 
-              number: 80
+    - host: express-demo-api.8f7a378b813b43328bc1.northeurope.aksapp.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: react-typescript-base
+                port:
+                  number: 80

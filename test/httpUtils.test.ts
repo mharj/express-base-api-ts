@@ -1,7 +1,7 @@
 import type {Response} from 'express';
 import {describe, expect, it} from 'vitest';
-import {HttpError, isHttpError} from '../src/lib/HttpError.js';
-import {handleEtagResponse, isValueMatch} from '../src/lib/HttpUtils.js';
+import {HttpError, isHttpError} from '../src/lib/HttpError.ts';
+import {handleEtagResponse, isValueMatch} from '../src/lib/HttpUtils.ts';
 
 describe('http utils', () => {
 	it('isValueMatch', () => {
@@ -17,7 +17,7 @@ describe('http utils', () => {
 	});
 	it('test HttpError', () => {
 		const error = new HttpError(404, 'some message', 'some description');
-		expect(isHttpError(error)).to.be.true;
+		expect(isHttpError(error)).to.be.eq(true);
 	});
 	it('test handleEtagResponse', () => {
 		const res = {

@@ -1,8 +1,8 @@
 import {validateRequest, validateRequestHandler} from '@luolapeikko/express-standard-schema';
 import {Router} from 'express';
 import {z} from 'zod';
-import {HttpError} from '../lib/HttpError.js';
-import {handleEtagResponse, type IfNoneMatchHandlerPromise, ifMatchCheck, ifNoneMatchHandler} from '../lib/HttpUtils.js';
+import {HttpError} from '../lib/HttpError.ts';
+import {handleEtagResponse, type IfNoneMatchHandlerPromise, ifMatchCheck, ifNoneMatchHandler} from '../lib/HttpUtils.ts';
 
 const item = {item: 'hello world'};
 

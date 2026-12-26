@@ -1,5 +1,5 @@
 import {afterAll, beforeAll, describe, expect, it} from 'vitest';
-import {startExpress, stopExpress} from '../src/service.js';
+import {startExpress, stopExpress} from '../src/service.ts';
 
 let port: string;
 

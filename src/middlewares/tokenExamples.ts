@@ -1,4 +1,4 @@
-import type {NextFunction, Request, Response} from 'express';
+import type {RequestHandler} from 'express';
 import * as jwt from 'jsonwebtoken';
 
 // is in use, move this to env.ts instead
@@ -8,7 +8,8 @@ interface IAccessToken {
 	exp: number;
 	email: string;
 }
-const getBearerToken = (authHeader: string | undefined): string | null => {
+
+function getBearerToken(authHeader: string | undefined): string | null {
 	if (!authHeader) {
 		return null;
 	}
@@ -17,7 +18,7 @@ const getBearerToken = (authHeader: string | undefined): string | null => {
 		return null;
 	}
 	return match[1];
-};
+}
 
 /**
  * validates access token, this uses secret string, but can be used with pub/priv cert (Buffer data) instead.
@@ -25,7 +26,7 @@ const getBearerToken = (authHeader: string | undefined): string | null => {
  * @param res
  * @param next
  */
-export const verifyToken = (req: Request, res: Response, next: NextFunction): void => {
+export const verifyToken: RequestHandler = (req, res, next): void => {
 	const token = getBearerToken(req.headers.authorization);
 	try {
 		if (!token) {

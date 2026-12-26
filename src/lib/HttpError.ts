@@ -30,6 +30,6 @@ export class HttpError extends Error {
 	}
 }
 
-export const isHttpError = (error: Error): error is HttpError => {
+export function isHttpError(error: Error): error is HttpError {
 	return error.name === 'HttpError';
-};
+}
